@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="text-4xl font-bold mb-10">
+    All Movies
+</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+    {% for movie in movies %}
+
+    <div class="card bg-base-100 shadow-xl">
+
+        <figure class="h-[400px] overflow-hidden">
+            <img
+                src="{{ movie.poster.url }}"
+                alt="{{ movie.title }}"
+                class="w-full h-full object-cover"
+            />
+        </figure>
+
+        <div class="card-body">
+
+            <div class="flex items-center justify-between">
+                <h2 class="card-title">
+                    {{ movie.title }}
+                </h2>
+
+                <div class="badge badge-warning">
+                    ⭐ {{ movie.rating }}
+                </div>
+            </div>
+
+            <p class="text-sm opacity-70">
+                {{ movie.release_year }}
+            </p>
+
+            <div class="card-actions justify-between items-center mt-4">
+
+                <a
+                    href="{% url 'movies_by_genre' movie.genre.slug %}"
+                    class="badge badge-primary badge-outline"
+                >
+                    {{ movie.genre.name }}
+                </a>
+
+                <a
+                    href="{% url 'movie_detail' movie.slug %}"
+                    class="btn btn-primary"
+                >
+                    Watch
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="hero bg-base-100 rounded-3xl shadow-xl p-10">
+
+    <div class="hero-content flex-col lg:flex-row gap-10">
+
+        <img
+            src="{{ movie.poster.url }}"
+            class="max-w-sm rounded-2xl shadow-2xl"
+        />
+
+        <div>
+
+            <div class="flex items-center gap-4 mb-4">
+
+                <h1 class="text-5xl font-bold">
+                    {{ movie.title }}
+                </h1>
+
+                <div class="badge badge-warning badge-lg">
+                    ⭐ {{ movie.rating }}
+                </div>
+
+            </div>
+
+            <p class="py-4 text-lg leading-8">
+                {{ movie.description }}
+            </p>
+
+            <div class="flex gap-4 mt-6">
+
+                <div class="badge badge-primary badge-lg">
+                    {{ movie.genre.name }}
+                </div>
+
+                <div class="badge badge-outline badge-lg">
+                    {{ movie.release_year }}
+                </div>
+
+            </div>
+
+            <div class="mt-10">
+
+                <a
+                    href="{% url 'movie_list' %}"
+                    class="btn btn-primary"
+                >
+                    ← Back
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
