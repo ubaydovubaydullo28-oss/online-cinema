@@ -20,6 +20,7 @@ class Movie(models.Model):
     genre = models.ForeignKey(Genre, on_delete=models.CASCADE)
     rating = models.FloatField()
     created_at = models.DateTimeField(auto_now_add=True)
+    # я создал видео файл для тебя!
     video = models.FileField(upload_to='videos/')
 
     def __str__(self):
